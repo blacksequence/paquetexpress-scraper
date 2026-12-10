@@ -37,7 +37,7 @@ export function extractTrackingFromPage() {
             for (const child of stepper.children) {
                 const label = clean(child.innerText);
                 if (!label) continue;
-                const active = /Active/.test(child.className || '');
+                const active = child.classList.contains('TrackingStatusActive');
                 steps.push({ label, active });
             }
         }
@@ -75,8 +75,6 @@ export function extractTrackingFromPage() {
         return { dataUri: src, mimeType: m[1], bytes: Math.floor(m[2].length * 3 / 4) };
     })();
 
-    const etaMatch = (root.innerText || '').match(/Fecha estimada de entrega:\s*([^\n]+)/i);
-
     return {
         trackingNumber: field(['Rastreo', 'Tracking']),
         guide: field(['Guía', 'Guide']),
@@ -89,7 +87,7 @@ export function extractTrackingFromPage() {
         status,
         statusStep,
         steps: steps.map((s) => s.label),
-        estimatedDeliveryDate: etaMatch ? etaMatch[1].trim() : '',
+        estimatedDeliveryDate: field(['Fecha de entrega estimada']),
         electronicSignature: signature,
         movements,
     };
