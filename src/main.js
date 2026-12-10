@@ -25,8 +25,10 @@ const proxyConfiguration = input.proxyConfiguration
     : undefined;
 
 const markdownOutput = input.markdownOutput ?? true;
+const language = input.language === 'en' ? 'en' : 'es';
+const locale = language === 'en' ? 'en-US' : 'es-MX';
 
-log.info(`Scraping ${trackingNumbers.length} tracking number(s)`, { trackingNumbers });
+log.info(`Scraping ${trackingNumbers.length} tracking number(s)`, { trackingNumbers, language });
 
 const results = [];
 
@@ -35,9 +37,18 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 const crawler = new PlaywrightCrawler({
     proxyConfiguration,
     headless: true,
-    browserPoolOptions: { useFingerprints: false },
+    browserPoolOptions: {
+        useFingerprints: false,
+        postPageCreateHooks: [async (page) => {
+            await page.setExtraHTTPHeaders({ 'Accept-Language': locale });
+            await page.addInitScript((lang) => {
+                Object.defineProperty(navigator, 'language', { get: () => lang });
+                Object.defineProperty(navigator, 'languages', { get: () => [lang] });
+            }, locale);
+        }],
+    },
     launchContext: {
-        launchOptions: { args: ['--lang=es-MX', '--disable-blink-features=AutomationControlled'] },
+        launchOptions: { args: [`--lang=${locale}`, '--disable-blink-features=AutomationControlled'] },
         userAgent: UA,
     },
     maxRequestsPerCrawl: trackingNumbers.length,

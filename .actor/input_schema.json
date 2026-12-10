@@ -20,6 +20,15 @@
       "editor": "checkbox",
       "default": true
     },
+    "language": {
+      "title": "Language",
+      "type": "string",
+      "description": "Language of the tracking page labels (status, steps and section titles): Spanish (es) or English (en).",
+      "editor": "select",
+      "enum": ["es", "en"],
+      "enumTitles": ["Español", "English"],
+      "default": "es"
+    },
     "proxyConfiguration": {
       "title": "Proxy Configuration",
       "type": "object",

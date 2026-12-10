@@ -10,7 +10,8 @@ browser (Playwright) and transforms the rendered DOM into JSON.
 
 ```json
 {
-  "trackingNumbers": ["111253951107"]
+  "trackingNumbers": ["111253951107"],
+  "language": "es"
 }
 ```
 
@@ -18,6 +19,7 @@ browser (Playwright) and transforms the rendered DOM into JSON.
 | --- | --- | --- |
 | `trackingNumbers` | string[] | PaquetExpress tracking numbers (guias) to look up. Required. |
 | `markdownOutput` | boolean | Append a human-readable Markdown rendering (`markdown` field) to each output object. Default: `true`. |
+| `language` | string | Page language for labels such as `status` and `steps`: `es` (Spanish) or `en` (English). Default: `es`. |
 | `proxyConfiguration` | object | Optional Apify proxy settings. The site is public; usually not needed. |
 
 ## Output
